@@ -12,6 +12,8 @@ The home screen for this application changes the navigation bar. A button for ea
 ## ISO/RTO Market and Operations
 This tool is for downloading market and operations data from ISO/RTO market data portals. While a lot more data is available from these sources, QuESt Data Manager only focuses on data actually used in other QuESt applications. The UI is designed accordingly.
 
+This tool is defined in `/es_gui/apps/data_manager/widgets.*`.
+
 ### Implementation
 This tool is implemented as a TabbedPanel where each TabbedPanelItem contains a BoxLayout specific to a single ISO/RTO. The widget hierarchy can roughly be described as:
 
@@ -74,7 +76,7 @@ This module-level function is for splitting workloads evenly by dividing a range
 
 This list of batches is then used to create new threads with different workloads.
 
-### Notes
+### Kivy notes
 Because each panel has its own UI elements and because all downloading functions are spawned in a new thread, the GUI is not blocked while download(s) are in progress. (The GUI needs the main thread to update.) In theory, downloads can simultaneously occur across the different panels. The user can leave the tool or application and the downloads will continue.
 
 Because each of the classes are designed specifically for each ISO/RTO, they somewhat violate the MVC design pattern of QuESt. 
@@ -83,6 +85,8 @@ A shortcut settings button is included on the DataManagerRTOMOdataScreen screen.
 
 ## Commercial/Residential Load
 This tool is for downloading the building load profiles from OpenEI. They are hosted in directory structures which drive the GUI design in QuESt Data Manager.
+
+This tool is defined in `/es_gui/apps/data_manager/load.*`.
 
 ### Implementation
 Upon selecting the load profile tool, a screen for selecting "commercial" or "residential" is shown. Each of these selections will take you to a different screen (which are also managed by the global screen manager).
@@ -106,7 +110,9 @@ Upon entering the screen, a downloader function is called to query the data dire
 
 When the "save" button is pressed, the screen's `save_load_data()` method is called. This function validates the input selections then downloads the data using the appropriate downloader function.
 
-### Notes
+### Kivy notes
+The `on_enter()` observer method for the Screens are used to trigger a query of the first set of options in each screen. This only needs to be done once per application run. This query is done in the main thread and blocks the GUI updates. This is done to prevent confusion; the option RecycleViews are empty until the query is complete.
+
 Per usual, a view class for the RecycleView needs to be subclassed from the `es_gui.resources.widgets.common.RecycleViewRow`. 
 
 #### Example
@@ -164,4 +170,82 @@ So while the MyRecycleView object used is an instance of a class that is used ev
 
 ## Utility Rate Structures
 
+This tool is for acquiring U.S. utility rate structure/tariffs from the OpenEI API. Access to this API is gated by an API key that may be obtained for free after a short registration process.
+
+This tool is defined in `/es_gui/apps/data_manager/rate_structure.*`.
+
+### Implementation
+
+This tool is implemented using a wizard with a local screen manager.
+
+The structure of the tariff database can roughly be described as:
+
+```
+utility -> tariff
+```
+
+There are static tables/spreadsheets for investor-owned and non-investor-owned utilities (IOU and non-IOU). These tables provide ways to filter utilities by, among other categories, name, state, and zip code. Based on the structure of the data, the tariff download process follows the Wizard pattern with the following order:
+
+```
+utility -> tariff -> verify tariff -> save
+```
+
+The first step is to search for the utility by name, state, or zip code. Upon executing a search, the two static tables for the utilities are downloaded and merged into a single table. Based on the search type selected, the table can then be filtered based on the search criterion (e.g., table column(s)) and search term. This can be a simple `string.contains()` operation or can be implemented with something like a fuzzy search.
+
+Upon completion of the search, the list of qualifying utilities populates the utility selection RecycleView. Per usual, this RecycleView must be uniquely defined.
+
+Selections from this RecycleView can trigger an event with the usual property observer method. When a utility is selected, the list of tariffs for the chosen utility can be queried using the utility's EIA ID obtained from the table. This list populates the next RecycleView.
+
+When a tariff is selected, the process can move to the tariff verification/editing steps.
+
+The energy rate schedule is represented with two schedules: one each for weekdays and weekends. These schedules are represented in the GUI using two custom widgets:
+
+* RateStructurePeriodTable
+* RateStructureScheduleGrid
+
+These custom widgets are defined in the same module. The RateStructurePeriodTable is a GridLayout composed with RateStructureTableRow objects, each of which represents a rate period in the schedule. The RateStructureScheduleGrid is also a GridLayout composed with RateStructureTableRow objects, each of which represents either a table header or data row in a schedule. These widgets are generated and populated whenever a tariff is selected in the first screen (using a property observer method).
+
+The schedule representation widgets are designed to be editable. While they are initialized using the data from the tariff, they can be edited before saving at user discretion.
+
+The demand rate schedule is represented similarly as the energy rate schedule except for having an additional rate period table for flat demand rates (by month).
+
+Other input options, such as minimum/maximum demand and net metering type, are shown in subsequent screens.
+
+Once all inputs are defined, the tariff can be saved with a custom name.
+
+### Kivy notes
+Keyboard shortcuts for the RateStructureScheduleGrid are implemented in the RateStructureTextInput class using the `keyboard_on_key_down()` class method.
+
+The RateStructureScheduleGrid uses colors to differentiate among the rate periods. The RateScheduleTextInput for each entry in the schedule uses class methods to determine its background and text colors. The `background_color` and `foreground_color` properties are defined in the KV file in the widget's definition. They are bound to the widget's `text` property and thus update via observation of that property. They can then update dynamically using class methods.
+
 ## Photovoltaic power
+
+This tool is for acquiring photovoltaic power profiles from the PVWatts API. Access to this API is gated by an API key that may be obtained for free after a short registration process.
+
+This tool is defined in `/es_gui/apps/data_manager/pv.*`.
+
+### Implementation
+
+The inputs for the API are relatively straightforward. In addition to the API key, there are several input parameters available. This list of input parameters is governed by the Data Manager, specifically through static data.
+
+```
+/es_gui/apps/data_manager/_static/pvwatts_search_parameters.json
+```
+
+The parameter fields and descriptors are built using the static data in the PVWattsSearchParameterWidget. Default values come from the API and are displayed using hint text in the TextInput fields. These parameters are the required inputs for the API.
+
+The API query is constructed from the input parameters per the API specs. Some static API parameters are hidden from the view and applied automatically:
+
+```
+pv_params['dataset'] = 'tmy3'
+pv_params['radius'] = '0'
+pv_params['timeframe'] = 'hourly'
+pv_params['api_key'] = api_key
+```
+
+The dataset parameter is chosen to be TMY3 rather than the default to match the data used for the simulated building load profiles. This was advised by discussions with NREL.
+
+Upon providing inputs, specifying a save name, and hitting the save button, the usual input validation process is performed before saving to disk.
+
+### Kivy notes
+The module and array type parameters are displayed using Spinners with descriptive text for each type. These need to be translated to integers for the API query; this is done via the index method of a list.

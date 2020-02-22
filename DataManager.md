@@ -1,6 +1,10 @@
 # Data Manager
 The Data Manager (not to be confused with the QuESt Data Manager application or the data management systems) is a control layer class tasked with determining what data is available to use in QuESt applications. The view layer (i.e., the application GUI) queries the Data Manager when it needs to populate user interface elements. For example, QuESt Valuation may need to create toggle buttons for each market area for which the user has downloaded data. It would then query the Data Manager for that information.
 
+Chief responsibilities of this object include:
+* Understanding the data bank structure
+* Parsing the data bank into objects recognizable by the view (e.g., turning file collections into records)
+
 The Data Manager is defined in `/es_gui/apps/data_manager/data_manager.py`.
 
 ## Implementation
@@ -37,3 +41,7 @@ Examples of static data include:
 * Parameter templates for different energy storage system technologies
 
 The goal of static data is to extract any hard-coded data/information from the GUI logic. For example, the input fields for defining different model parameters in the QuESt BTM Cost Savings wizard does not need to hardcode each of the parameters and their descriptions, etc. Instead, it loops over the elements defined in the static data and systematically adds them to view. The Data Manager can then communicate the static data to the view when requested.
+
+## Kivy notes
+
+Although the Data Manager is a controller layer object, it is derived from the Kivy EventDispatcher class. This allows it to interact with the Application such as triggering events.
