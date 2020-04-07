@@ -39,7 +39,7 @@ QuESt began life as an initiative to create a GUI-based tool written in Python f
 
 Initial development began in August 2017. The core QuESt team conducted a review of available libraries or frameworks for building GUIs in Python. The team settled on using Kivy because of it being relatively modern and the ability to create applications with a non-native appearance. Following a rapid period of development, a minimum viable product (prototype) was presented at the Department of Energy Office of Electricity Energy Storage Peer Review in the fall of 2017. The prototype with the relatively anonymous moniker "Sandia Energy Storage Valuation Software Tool" garnered interest from many of those in attendance. The development team was encouraged and continued to work on the software to prepare it for a public release.
 
-The team focused on the development of the first QuESt application, QuESt Valuation; this application was designed for energy storage valuation in ISO/RTO electricity markets with value stacking. In order to accomodate data requirements for QuESt Valuation, the QuESt Data Manager application was also developed. 
+The team focused on the development of the first QuESt application, QuESt Valuation; this application was designed for energy storage valuation in ISO/RTO electricity markets with value stacking. In order to accommodate data requirements for QuESt Valuation, the QuESt Data Manager application was also developed. 
 
 In the first half of 2018, the team decided to work on creating a product name for the software tool in order to start building a brand internally and in preparation for the public debut. After consultation with Sandia's Creative Services, the name "QuESt" (tagline: "Optimizing Energy Storage") was decided; the logo and other aspects of the brand shortly followed.
 
@@ -54,6 +54,6 @@ In September 2018, version 1.0 of QuESt was uploaded to a public GitHub reposito
 * **March 2019**: QuESt v1.2 released, featuring the debut of QuESt BTM.
 
 # Acknowledgment
-Special thanks to Dr. Imre Gyuk, the program manager for the U.S. Department of Energy Office of Electricity Energy Storage program, for guidance and supporting the energy storage program at Sandia, including the development of QuESt.
+Special thanks to Dr. Imre Gyuk, the program manager for the U.S. Department of Energy Office of Electricity Energy Storage program, for guidance and supporting the energy storage program at Sandia including the development of QuESt.
 
 Sandia National Laboratories is a multimission laboratory managed and operated by National Technology & Engineering Solutions of Sandia, LLC, a wholly owned subsidiary of Honeywell International Inc., for the U.S. Department of Energy’s National Nuclear Security Administration under contract DE-NA0003525.

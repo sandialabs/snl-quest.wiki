@@ -44,4 +44,4 @@ The goal of static data is to extract any hard-coded data/information from the G
 
 ## Kivy notes
 
-Although the Data Manager is a controller layer object, it is derived from the Kivy EventDispatcher class. This allows it to interact with the Application such as triggering events.
+Although the Data Manager is a controller layer object, it is derived from the Kivy EventDispatcher class. This allows it to interact with the Application such as with triggering events.
