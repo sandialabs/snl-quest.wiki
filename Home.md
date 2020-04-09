@@ -29,10 +29,16 @@ You can start navigating the wiki from the page directory below or from the side
 ## Controller Systems
 [Data Manager](DataManager): A system for conveying metadata to the view/GUI.
 
+[Data Management System](DataManagementSystem): A system responsible for managing access to data and translating data from files on disk as necessary.
+
+[Optimizer Handler](): A system responsible for communicating between Optimizer objects and the GUI.
+
 ## Widgets and resources
 [Common](CommonWidgets): A module controlling look and feel of the QuESt GUI.
 
 [Proving Grounds](): A collection of experimental widgets developed to support QuESt application needs.
+
+[Wizard](Wizard): A common, user-friendly interface for using QuESt modeling capabilities.
 
 # About QuESt
 QuESt began life as an initiative to create a GUI-based tool written in Python for performing energy storage valuation in electricity markets based on models that had been developed by Sandia National Laboratories (Sandia) over the years. 
