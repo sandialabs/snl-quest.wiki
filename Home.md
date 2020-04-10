@@ -24,7 +24,7 @@ You can start navigating the wiki from the page directory below or from the side
 
 [QuESt Data Manager](QuEStDataManager)
 
-[QuESt BTM]()
+[QuESt BTM](QuEStBTM)
 
 ## Controller Systems
 [Data Manager](DataManager): A system for conveying metadata to the view/GUI.
