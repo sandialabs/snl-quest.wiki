@@ -20,7 +20,7 @@ You can start navigating the wiki from the page directory below or from the side
 [QuESt Application Structure](QuEStApplicationStructure): Overview of how the QuESt (Kivy) application is structured.
 
 ## Applications
-[QuESt Valuation]()
+[QuESt Valuation](QuEStValuation)
 
 [QuESt Data Manager](QuEStDataManager)
 
