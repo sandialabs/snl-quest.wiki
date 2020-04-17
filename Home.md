@@ -43,6 +43,8 @@ You can start navigating the wiki from the page directory below or from the side
 
 [Wizard](Wizard): A common, user-friendly interface for using QuESt modeling capabilities.
 
+[Packaging](PackagingQuESt): Information on packaging QuESt as an executable.
+
 # About QuESt
 QuESt began life as an initiative to create a GUI-based tool written in Python for performing energy storage valuation in electricity markets based on models that had been developed by Sandia National Laboratories (Sandia) over the years. 
 
