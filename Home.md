@@ -15,7 +15,7 @@ You can start navigating the wiki from the page directory below or from the side
 # Page Directory
 
 ## General
-[QuESt Software Architecture](): How the QuESt codebase is designed and structured.
+[QuESt Software Architecture](QuEStSoftwareArchitecture): How the QuESt codebase is designed and structured.
 
 [QuESt Application Structure](QuEStApplicationStructure): Overview of how the QuESt (Kivy) application is structured.
 
@@ -32,6 +32,9 @@ You can start navigating the wiki from the page directory below or from the side
 [Data Management System](DataManagementSystem): A system responsible for managing access to data and translating data from files on disk as necessary.
 
 [Optimizer Handler](): A system responsible for communicating between Optimizer objects and the GUI.
+
+## Models
+[Optimizer](Optimizer])
 
 ## Widgets and resources
 [Common](CommonWidgets): A module controlling look and feel of the QuESt GUI.
