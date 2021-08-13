@@ -21,8 +21,7 @@ Corollary: Any installed packages in the environment will be bundled into the ex
 
 Instructions for installing PyInstaller can be found [here](https://www.pyinstaller.org/).
 
-The conda spec list for the environment used to package QuESt 1.2.x executables for Windows 10 is shown below. This can be used in Anaconda to reproduce the environment as shown [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#building-identical-conda-environments). (I haven't tried rebuilding it myself, however - RC)
-
+The conda spec list for the environment used to package QuESt 1.2.x executables for Windows 10 is shown below. This can be used in Anaconda to reproduce the environment as shown [here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#building-identical-conda-environments). 
 ```
 # This file may be used to create an environment using:
 # $ conda create --name <env> --file <this file>
